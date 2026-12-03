@@ -2,11 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中央区（勝どき）天気予報</title>
 
 <style>
@@ -23,10 +19,7 @@ body {
   overflow: hidden;
   background: #f4f7fb;
   color: #111;
-  font-family:
-    "Yu Gothic",
-    "Meiryo",
-    sans-serif;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
 }
 
 /* 表示領域 */
@@ -37,10 +30,7 @@ body {
   background: #f4f7fb;
 }
 
-/*
-  1920×1080を基準に、
-  JavaScriptで画面全体を同比率で伸縮する。
-*/
+/* 1920×1080を基準に、JavaScriptで画面全体を同比率で伸縮する */
 #page {
   position: absolute;
   top: 0;
@@ -112,9 +102,7 @@ body {
   border-radius: 32px;
   display: flex;
   flex-direction: column;
-  box-shadow:
-    0 4px 12px
-    rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 /* 今日・明日・明後日 */
@@ -133,7 +121,7 @@ body {
   text-align: center;
 }
 
-/* アイコン領域 */
+/* アイコン領域（高さは従来のまま） */
 .icon {
   width: 100%;
   height: 265px;
@@ -145,45 +133,13 @@ body {
   justify-content: center;
 }
 
-/*
-  外部画像を取得せず、
-  ブラウザ内の記号を表示する。
-*/
-.weather-symbol {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 210px;
-  line-height: 1;
-  text-align: center;
-  font-family:
-    "Segoe UI Symbol",
-    "Yu Gothic",
-    "Meiryo",
-    sans-serif;
-}
-
-/* アイコン色 */
-.symbol-sunny {
-  color: #ffb300;
-}
-
-.symbol-cloudy {
-  color: #aeb7c2;
-}
-
-.symbol-rainy {
-  color: #0784d1;
-}
-
-.symbol-snowy {
-  color: #73bdf2;
-}
-
-.symbol-thunder {
-  color: #f4a000;
+/* 登録済みPNGアイコン */
+.weather-icon {
+  height: 235px;
+  width: auto;
+  max-width: 90%;
+  object-fit: contain;
+  display: block;
 }
 
 /* 天気説明 */
@@ -269,137 +225,48 @@ body {
   <div id="page">
 
     <div class="header">
-      <div class="title">
-        中央区（勝どき）天気予報
-      </div>
-
-      <div
-        class="update"
-        id="updateTime"
-      >
-        更新中...
-      </div>
+      <div class="title">中央区（勝どき）天気予報</div>
+      <div class="update" id="updateTime">更新中...</div>
     </div>
 
-    <div
-      class="publish"
-      id="publishTime"
-    >
-      発表時刻取得中...
-    </div>
+    <div class="publish" id="publishTime">発表時刻取得中...</div>
 
     <div class="cards">
 
       <div class="card">
         <div class="day">今日</div>
-
         <div class="icon">
-          <div
-            class="weather-symbol symbol-sunny"
-            id="icon0"
-            aria-label="今日の天気"
-          >
-            ☀
-          </div>
+          <img class="weather-icon" id="icon0" src="icons/sunny.png" alt="今日の天気">
         </div>
-
-        <div
-          class="weather"
-          id="weather0"
-        >
-          取得中...
-        </div>
-
-        <div
-          class="temp"
-          id="temp0"
-        >
-          --℃ / --℃
-        </div>
-
-        <div
-          class="rain"
-          id="rain0"
-        >
-          降水確率 --%
-        </div>
+        <div class="weather" id="weather0">取得中...</div>
+        <div class="temp" id="temp0">--℃ / --℃</div>
+        <div class="rain" id="rain0">降水確率 --%</div>
       </div>
 
       <div class="card">
         <div class="day">明日</div>
-
         <div class="icon">
-          <div
-            class="weather-symbol symbol-cloudy"
-            id="icon1"
-            aria-label="明日の天気"
-          >
-            ☁
-          </div>
+          <img class="weather-icon" id="icon1" src="icons/cloudy.png" alt="明日の天気">
         </div>
-
-        <div
-          class="weather"
-          id="weather1"
-        >
-          取得中...
-        </div>
-
-        <div
-          class="temp"
-          id="temp1"
-        >
-          --℃ / --℃
-        </div>
-
-        <div
-          class="rain"
-          id="rain1"
-        >
-          降水確率 --%
-        </div>
+        <div class="weather" id="weather1">取得中...</div>
+        <div class="temp" id="temp1">--℃ / --℃</div>
+        <div class="rain" id="rain1">降水確率 --%</div>
       </div>
 
       <div class="card">
         <div class="day">明後日</div>
-
         <div class="icon">
-          <div
-            class="weather-symbol symbol-cloudy"
-            id="icon2"
-            aria-label="明後日の天気"
-          >
-            ☁
-          </div>
+          <img class="weather-icon" id="icon2" src="icons/cloudy.png" alt="明後日の天気">
         </div>
-
-        <div
-          class="weather"
-          id="weather2"
-        >
-          取得中...
-        </div>
-
-        <div
-          class="temp"
-          id="temp2"
-        >
-          --℃ / --℃
-        </div>
-
-        <div
-          class="rain"
-          id="rain2"
-        >
-          降水確率 --%
-        </div>
+        <div class="weather" id="weather2">取得中...</div>
+        <div class="temp" id="temp2">--℃ / --℃</div>
+        <div class="rain" id="rain2">降水確率 --%</div>
       </div>
 
     </div>
 
     <div class="footer">
-      データ提供：気象庁
-      中央区（東京地方）の予報
+      データ提供：気象庁 中央区（東京地方）の予報
     </div>
 
   </div>
@@ -416,69 +283,48 @@ const BASE_WIDTH = 1920;
 const BASE_HEIGHT = 1080;
 
 const FORECAST_URL =
-  "https://www.jma.go.jp/" +
-  "bosai/forecast/data/forecast/" +
-  "130000.json";
+  "https://www.jma.go.jp/bosai/forecast/data/forecast/130000.json";
 
 const WEATHER_AREA_CODE = "130010";
 const TEMP_AREA_CODE = "44132";
 
-const CACHE_KEY =
-  "kachidokiWeatherLastSuccess";
+const CACHE_KEY = "kachidokiWeatherLastSuccess";
+
+/* アイコン画像のフォルダ */
+const ICON_DIR = "icons/";
+
+/* 猛暑のしきい値（晴れのみの場合に適用） */
+const HEAVY_SUNNY_TEMP = 30;
+const EXTREME_SUNNY_TEMP = 35;
 
 /* ================================
    画面全体の同比率伸縮
 ================================ */
 
 function fitPageToScreen() {
-  const page =
-    document.getElementById("page");
+  const page = document.getElementById("page");
 
   if (!page) {
     return;
   }
 
-  const screenWidth =
-    window.innerWidth;
+  const screenWidth = window.innerWidth;
+  const screenHeight = window.innerHeight;
 
-  const screenHeight =
-    window.innerHeight;
+  const scale = Math.min(
+    screenWidth / BASE_WIDTH,
+    screenHeight / BASE_HEIGHT
+  );
 
-  const scaleX =
-    screenWidth / BASE_WIDTH;
-
-  const scaleY =
-    screenHeight / BASE_HEIGHT;
-
-  const scale =
-    Math.min(scaleX, scaleY);
-
-  const scaledWidth =
-    BASE_WIDTH * scale;
-
-  const scaledHeight =
-    BASE_HEIGHT * scale;
-
-  const left =
-    (screenWidth - scaledWidth) / 2;
-
-  const top =
-    (screenHeight - scaledHeight) / 2;
+  const left = (screenWidth - BASE_WIDTH * scale) / 2;
+  const top = (screenHeight - BASE_HEIGHT * scale) / 2;
 
   page.style.transform =
-    `translate(${left}px, ${top}px) ` +
-    `scale(${scale})`;
+    `translate(${left}px, ${top}px) scale(${scale})`;
 }
 
-window.addEventListener(
-  "resize",
-  fitPageToScreen
-);
-
-window.addEventListener(
-  "orientationchange",
-  fitPageToScreen
-);
+window.addEventListener("resize", fitPageToScreen);
+window.addEventListener("orientationchange", fitPageToScreen);
 
 fitPageToScreen();
 
@@ -489,18 +335,9 @@ fitPageToScreen();
 function dateKey(value) {
   const date = new Date(value);
 
-  const year =
-    date.getFullYear();
-
-  const month =
-    String(
-      date.getMonth() + 1
-    ).padStart(2, "0");
-
-  const day =
-    String(
-      date.getDate()
-    ).padStart(2, "0");
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
 }
@@ -508,16 +345,8 @@ function dateKey(value) {
 function addDaysKey(days) {
   const date = new Date();
 
-  date.setHours(
-    12,
-    0,
-    0,
-    0
-  );
-
-  date.setDate(
-    date.getDate() + days
-  );
+  date.setHours(12, 0, 0, 0);
+  date.setDate(date.getDate() + days);
 
   return dateKey(date);
 }
@@ -533,44 +362,28 @@ function formatJst(value) {
       hour: "2-digit",
       minute: "2-digit"
     }
-  ).format(
-    new Date(value)
-  );
+  ).format(new Date(value));
 }
 
 /* ================================
    データ補助処理
 ================================ */
 
-function findArea(
-  series,
-  areaCode
-) {
+function findArea(series, areaCode) {
   return series?.areas?.find(
-    area =>
-      area.area?.code === areaCode
+    area => area.area?.code === areaCode
   );
 }
 
-function put(
-  map,
-  key,
-  values
-) {
-  map[key] =
-    Object.assign(
-      map[key] || {},
-      values
-    );
+function put(map, key, values) {
+  map[key] = Object.assign(map[key] || {}, values);
 }
 
 /* ================================
    天気コードから表示文字を作る
 ================================ */
 
-function weatherTextFromCode(
-  code = ""
-) {
+function weatherTextFromCode(code = "") {
   const codeText = {
     "100": "晴れ",
     "101": "晴れ 時々 くもり",
@@ -616,132 +429,102 @@ function weatherTextFromCode(
 }
 
 /* ================================
-   アイコン表示
+   アイコン選択（登録済みPNG）
+   icons/ フォルダのファイル名と対応
 ================================ */
 
-function symbolFromWeather(
-  code = "",
-  weather = ""
-) {
-  const number =
-    Number(code);
+function iconFromWeather(code = "", weather = "", maxTemp) {
+  const text = String(weather);
 
-  /*
-    雷は予報文を優先する。
-  */
-  if (
-    weather.includes("雷")
-  ) {
-    return {
-      symbol: "⚡",
-      className:
-        "symbol-thunder"
-    };
+  const has = (...words) =>
+    words.some(word => text.includes(word));
+
+  let sunny = has("晴");
+  let cloudy = has("くもり", "曇");
+  let rain = has("雨");
+  let snow = has("雪");
+  const sleet = has("みぞれ");
+  const thunder = has("雷");
+  const heavy = has("大雨", "大雪", "強く", "暴風", "猛烈");
+
+  /* 予報文から判定できない場合は、天気コードの百の位で判定 */
+  if (!sunny && !cloudy && !rain && !snow && !sleet && !thunder) {
+    const number = Number(code);
+
+    if (number >= 400) {
+      snow = true;
+    } else if (number >= 300) {
+      rain = true;
+    } else if (number >= 200) {
+      cloudy = true;
+    } else {
+      sunny = true;
+    }
   }
 
-  /*
-    「晴れ＋くもり」は複合表示。
-  */
-  if (
-    weather.includes("晴") &&
-    (
-      weather.includes("くもり") ||
-      weather.includes("曇")
-    )
-  ) {
-    return {
-      symbol: "☀☁",
-      className:
-        "symbol-sunny"
-    };
+  /* 雷・荒天 */
+  if (thunder) {
+    return "storm.png";
   }
 
-  /*
-    「くもり＋雨」は複合表示。
-  */
-  if (
-    (
-      weather.includes("くもり") ||
-      weather.includes("曇")
-    ) &&
-    weather.includes("雨")
-  ) {
-    return {
-      symbol: "☁☂",
-      className:
-        "symbol-rainy"
-    };
+  /* みぞれ・雨と雪 */
+  if (sleet) {
+    return "sleet.png";
   }
 
-  /*
-    「晴れ＋雨」は複合表示。
-  */
-  if (
-    weather.includes("晴") &&
-    weather.includes("雨")
-  ) {
-    return {
-      symbol: "☀☂",
-      className:
-        "symbol-rainy"
-    };
+  if (rain && snow) {
+    return "rain-snow.png";
   }
 
-  if (
-    number >= 400 ||
-    weather.includes("雪")
-  ) {
-    return {
-      symbol: "❄",
-      className:
-        "symbol-snowy"
-    };
+  /* 雪 */
+  if (snow) {
+    if (heavy) {
+      return "heavy-snow.png";
+    }
+
+    return cloudy ? "cloudy-snow.png" : "snow.png";
   }
 
-  if (
-    number >= 300 ||
-    weather.includes("雨")
-  ) {
-    return {
-      symbol: "☂",
-      className:
-        "symbol-rainy"
-    };
+  /* 雨 */
+  if (rain) {
+    if (heavy) {
+      return "heavy-rain.png";
+    }
+
+    return cloudy ? "cloudy-rain.png" : "rain.png";
   }
 
-  if (
-    number >= 200 ||
-    weather.includes("くもり") ||
-    weather.includes("曇")
-  ) {
-    return {
-      symbol: "☁",
-      className:
-        "symbol-cloudy"
-    };
+  /* 晴れ＋くもり */
+  if (sunny && cloudy) {
+    return "partly-cloudy.png";
   }
 
-  return {
-    symbol: "☀",
-    className:
-      "symbol-sunny"
-  };
+  /* くもり */
+  if (cloudy) {
+    return "cloudy.png";
+  }
+
+  /* 晴れ（気温で出し分け） */
+  if (Number.isFinite(maxTemp)) {
+    if (maxTemp >= EXTREME_SUNNY_TEMP) {
+      return "extreme-sunny.png";
+    }
+
+    if (maxTemp >= HEAVY_SUNNY_TEMP) {
+      return "heavy-sunny.png";
+    }
+  }
+
+  return "sunny.png";
 }
 
 /* ================================
    天気文を表示用に整理
 ================================ */
 
-function normalizeWeatherText(
-  text = "",
-  code = ""
-) {
-  /*
-    アイコンと文章の一致を優先し、
-    登録済みコードはコード対応文を使う。
-  */
-  const codedText =
-    weatherTextFromCode(code);
+function normalizeWeatherText(text = "", code = "") {
+  /* 登録済みコードはコード対応文を使う */
+  const codedText = weatherTextFromCode(code);
 
   if (codedText) {
     return codedText;
@@ -757,10 +540,7 @@ function normalizeWeatherText(
     return "予報なし";
   }
 
-  /*
-    コード表にない場合は、
-    気象庁の予報文そのものを使用する。
-  */
+  /* コード表にない場合は、気象庁の予報文そのものを使用する */
   return normalized;
 }
 
@@ -769,13 +549,8 @@ function normalizeWeatherText(
 ================================ */
 
 function createDailyData(data) {
-  if (
-    !Array.isArray(data) ||
-    !data[0]
-  ) {
-    throw new Error(
-      "予報データの形式が不正です"
-    );
+  if (!Array.isArray(data) || !data[0]) {
+    throw new Error("予報データの形式が不正です");
   }
 
   const short = data[0];
@@ -783,151 +558,63 @@ function createDailyData(data) {
   const daily = {};
 
   /* 今日・明日の天気 */
-  const weatherSeries =
-    short.timeSeries?.[0];
+  const weatherSeries = short.timeSeries?.[0];
+  const weatherArea = findArea(weatherSeries, WEATHER_AREA_CODE);
 
-  const weatherArea =
-    findArea(
-      weatherSeries,
-      WEATHER_AREA_CODE
-    );
-
-  weatherSeries
-    ?.timeDefines
-    ?.forEach(
-      (time, index) => {
-        put(
-          daily,
-          dateKey(time),
-          {
-            weather:
-              weatherArea
-                ?.weathers
-                ?.[index],
-
-            code:
-              weatherArea
-                ?.weatherCodes
-                ?.[index]
-          }
-        );
-      }
-    );
+  weatherSeries?.timeDefines?.forEach((time, index) => {
+    put(daily, dateKey(time), {
+      weather: weatherArea?.weathers?.[index],
+      code: weatherArea?.weatherCodes?.[index]
+    });
+  });
 
   /* 6時間ごとの降水確率 */
-  const popSeries =
-    short.timeSeries?.[1];
+  const popSeries = short.timeSeries?.[1];
+  const popArea = findArea(popSeries, WEATHER_AREA_CODE);
 
-  const popArea =
-    findArea(
-      popSeries,
-      WEATHER_AREA_CODE
-    );
+  popSeries?.timeDefines?.forEach((time, index) => {
+    const value = Number(popArea?.pops?.[index]);
 
-  popSeries
-    ?.timeDefines
-    ?.forEach(
-      (time, index) => {
-        const value =
-          Number(
-            popArea
-              ?.pops
-              ?.[index]
-          );
+    if (!Number.isFinite(value)) {
+      return;
+    }
 
-        if (
-          !Number.isFinite(value)
-        ) {
-          return;
-        }
+    const key = dateKey(time);
+    const previous = daily[key]?.pop ?? 0;
 
-        const key =
-          dateKey(time);
-
-        const previous =
-          daily[key]?.pop ?? 0;
-
-        put(
-          daily,
-          key,
-          {
-            pop:
-              Math.max(
-                previous,
-                value
-              )
-          }
-        );
-      }
-    );
+    put(daily, key, { pop: Math.max(previous, value) });
+  });
 
   /* 今日・明日の最高／最低気温 */
-  const tempSeries =
-    short.timeSeries?.[2];
-
+  const tempSeries = short.timeSeries?.[2];
   const tempArea =
-    findArea(
-      tempSeries,
-      TEMP_AREA_CODE
-    ) ||
-    tempSeries?.areas?.[0];
+    findArea(tempSeries, TEMP_AREA_CODE) || tempSeries?.areas?.[0];
 
-  tempSeries
-    ?.timeDefines
-    ?.forEach(
-      (time, index) => {
-        const value =
-          Number(
-            tempArea
-              ?.temps
-              ?.[index]
-          );
+  tempSeries?.timeDefines?.forEach((time, index) => {
+    const value = Number(tempArea?.temps?.[index]);
 
-        if (
-          !Number.isFinite(value)
-        ) {
-          return;
-        }
+    if (!Number.isFinite(value)) {
+      return;
+    }
 
-        const date =
-          new Date(time);
+    const date = new Date(time);
+    const key = dateKey(time);
+    const hour = date.getHours();
 
-        const key =
-          dateKey(time);
+    if (hour === 0) {
+      put(daily, key, { min: value });
+    }
 
-        const hour =
-          date.getHours();
+    if (hour === 9) {
+      put(daily, key, { max: value });
+    }
+  });
 
-        if (hour === 0) {
-          put(
-            daily,
-            key,
-            { min: value }
-          );
-        }
-
-        if (hour === 9) {
-          put(
-            daily,
-            key,
-            { max: value }
-          );
-        }
-      }
-    );
-
-  /*
-    11時・17時発表では、
-    今日の最低気温を非表示にする。
-  */
-  const reportHour =
-    new Date(
-      short.reportDatetime
-    ).getHours();
+  /* 11時・17時発表では、今日の最低気温を非表示にする */
+  const reportHour = new Date(short.reportDatetime).getHours();
 
   if (reportHour >= 9) {
-    const todayKey =
-      addDaysKey(0);
+    const todayKey = addDaysKey(0);
 
     if (daily[todayKey]) {
       delete daily[todayKey].min;
@@ -936,130 +623,48 @@ function createDailyData(data) {
 
   /* 週間予報から不足値を補完 */
   if (weekly) {
-    const weeklyWeatherSeries =
-      weekly.timeSeries?.[0];
-
+    const weeklyWeatherSeries = weekly.timeSeries?.[0];
     const weeklyWeatherArea =
-      findArea(
-        weeklyWeatherSeries,
-        WEATHER_AREA_CODE
-      ) ||
-      weeklyWeatherSeries
-        ?.areas
-        ?.[0];
+      findArea(weeklyWeatherSeries, WEATHER_AREA_CODE) ||
+      weeklyWeatherSeries?.areas?.[0];
 
-    weeklyWeatherSeries
-      ?.timeDefines
-      ?.forEach(
-        (time, index) => {
-          const key =
-            dateKey(time);
+    weeklyWeatherSeries?.timeDefines?.forEach((time, index) => {
+      const key = dateKey(time);
+      const weeklyCode = weeklyWeatherArea?.weatherCodes?.[index];
+      const weeklyPop = Number(weeklyWeatherArea?.pops?.[index]);
 
-          const weeklyCode =
-            weeklyWeatherArea
-              ?.weatherCodes
-              ?.[index];
+      put(daily, key, {
+        code: daily[key]?.code || weeklyCode,
+        pop: Number.isFinite(daily[key]?.pop)
+          ? daily[key].pop
+          : (Number.isFinite(weeklyPop) ? weeklyPop : undefined)
+      });
+    });
 
-          const weeklyPop =
-            Number(
-              weeklyWeatherArea
-                ?.pops
-                ?.[index]
-            );
-
-          put(
-            daily,
-            key,
-            {
-              code:
-                daily[key]?.code ||
-                weeklyCode,
-
-              pop:
-                Number.isFinite(
-                  daily[key]?.pop
-                )
-                  ? daily[key].pop
-                  : (
-                    Number.isFinite(
-                      weeklyPop
-                    )
-                      ? weeklyPop
-                      : undefined
-                  )
-            }
-          );
-        }
-      );
-
-    const weeklyTempSeries =
-      weekly.timeSeries?.[1];
-
+    const weeklyTempSeries = weekly.timeSeries?.[1];
     const weeklyTempArea =
-      findArea(
-        weeklyTempSeries,
-        TEMP_AREA_CODE
-      ) ||
-      weeklyTempSeries
-        ?.areas
-        ?.[0];
+      findArea(weeklyTempSeries, TEMP_AREA_CODE) ||
+      weeklyTempSeries?.areas?.[0];
 
-    weeklyTempSeries
-      ?.timeDefines
-      ?.forEach(
-        (time, index) => {
-          const key =
-            dateKey(time);
+    weeklyTempSeries?.timeDefines?.forEach((time, index) => {
+      const key = dateKey(time);
+      const min = Number(weeklyTempArea?.tempsMin?.[index]);
+      const max = Number(weeklyTempArea?.tempsMax?.[index]);
 
-          const min =
-            Number(
-              weeklyTempArea
-                ?.tempsMin
-                ?.[index]
-            );
-
-          const max =
-            Number(
-              weeklyTempArea
-                ?.tempsMax
-                ?.[index]
-            );
-
-          put(
-            daily,
-            key,
-            {
-              min:
-                Number.isFinite(
-                  daily[key]?.min
-                )
-                  ? daily[key].min
-                  : (
-                    Number.isFinite(min)
-                      ? min
-                      : undefined
-                  ),
-
-              max:
-                Number.isFinite(
-                  daily[key]?.max
-                )
-                  ? daily[key].max
-                  : (
-                    Number.isFinite(max)
-                      ? max
-                      : undefined
-                  )
-            }
-          );
-        }
-      );
+      put(daily, key, {
+        min: Number.isFinite(daily[key]?.min)
+          ? daily[key].min
+          : (Number.isFinite(min) ? min : undefined),
+        max: Number.isFinite(daily[key]?.max)
+          ? daily[key].max
+          : (Number.isFinite(max) ? max : undefined)
+      });
+    });
   }
 
   return {
     daily,
-    reportDatetime:
-      short.reportDatetime
+    reportDatetime: short.reportDatetime
   };
 }
 
@@ -1067,126 +672,55 @@ function createDailyData(data) {
    画面表示
 ================================ */
 
-function renderWeather(
-  prepared,
-  isCached = false
-) {
-  const {
-    daily,
-    reportDatetime
-  } = prepared;
+function renderWeather(prepared, isCached = false) {
+  const { daily, reportDatetime } = prepared;
 
-  const updateTimeElement =
-    document.getElementById(
-      "updateTime"
-    );
-
-  const publishTimeElement =
-    document.getElementById(
-      "publishTime"
-    );
+  const updateTimeElement = document.getElementById("updateTime");
+  const publishTimeElement = document.getElementById("publishTime");
 
   updateTimeElement.textContent =
-    "画面更新：" +
-    formatJst(new Date());
+    "画面更新：" + formatJst(new Date());
 
-  publishTimeElement.classList.remove(
-    "error",
-    "cached"
-  );
+  publishTimeElement.classList.remove("error", "cached");
 
   if (isCached) {
     publishTimeElement.textContent =
-      "前回取得データを表示中　気象庁発表：" +
-      formatJst(reportDatetime);
+      "前回取得データを表示中　気象庁発表：" + formatJst(reportDatetime);
 
-    publishTimeElement
-      .classList
-      .add("cached");
+    publishTimeElement.classList.add("cached");
   } else {
     publishTimeElement.textContent =
-      "気象庁発表：" +
-      formatJst(reportDatetime);
+      "気象庁発表：" + formatJst(reportDatetime);
   }
 
-  for (
-    let index = 0;
-    index < 3;
-    index += 1
-  ) {
-    const item =
-      daily[
-        addDaysKey(index)
-      ] || {};
+  for (let index = 0; index < 3; index += 1) {
+    const item = daily[addDaysKey(index)] || {};
 
-    const rawWeather =
-      item.weather || "";
+    const weather = normalizeWeatherText(item.weather || "", item.code);
 
-    const weather =
-      normalizeWeatherText(
-        rawWeather,
-        item.code
-      );
+    document.getElementById(`weather${index}`).textContent = weather;
 
-    const symbolInfo =
-      symbolFromWeather(
-        item.code,
-        weather
-      );
+    /* PNGアイコン */
+    const iconElement = document.getElementById(`icon${index}`);
+    const iconFile = iconFromWeather(item.code, weather, item.max);
 
-    const weatherElement =
-      document.getElementById(
-        `weather${index}`
-      );
+    iconElement.onerror = () => {
+      console.warn("アイコンを読み込めません", iconFile);
+    };
 
-    weatherElement.textContent =
-      weather;
+    iconElement.src = ICON_DIR + iconFile;
+    iconElement.alt = weather;
 
-    const iconElement =
-      document.getElementById(
-        `icon${index}`
-      );
+    const maxText = Number.isFinite(item.max) ? `${item.max}℃` : "--℃";
+    const minText = Number.isFinite(item.min) ? `${item.min}℃` : "--℃";
 
-    iconElement.textContent =
-      symbolInfo.symbol;
+    document.getElementById(`temp${index}`).textContent =
+      `${maxText} / ${minText}`;
 
-    iconElement.className =
-      "weather-symbol " +
-      symbolInfo.className;
+    const rainText = Number.isFinite(item.pop) ? item.pop : "--";
 
-    iconElement.setAttribute(
-      "aria-label",
-      weather
-    );
-
-    const maxText =
-      Number.isFinite(item.max)
-        ? `${item.max}℃`
-        : "--℃";
-
-    const minText =
-      Number.isFinite(item.min)
-        ? `${item.min}℃`
-        : "--℃";
-
-    document
-      .getElementById(
-        `temp${index}`
-      )
-      .textContent =
-        `${maxText} / ${minText}`;
-
-    const rainText =
-      Number.isFinite(item.pop)
-        ? item.pop
-        : "--";
-
-    document
-      .getElementById(
-        `rain${index}`
-      )
-      .textContent =
-        `降水確率 ${rainText}%`;
+    document.getElementById(`rain${index}`).textContent =
+      `降水確率 ${rainText}%`;
   }
 }
 
@@ -1194,48 +728,33 @@ function renderWeather(
    キャッシュ保存
 ================================ */
 
-function saveLastSuccess(
-  prepared
-) {
+function saveLastSuccess(prepared) {
   try {
     localStorage.setItem(
       CACHE_KEY,
       JSON.stringify({
-        savedAt:
-          new Date().toISOString(),
-
+        savedAt: new Date().toISOString(),
         prepared
       })
     );
   } catch (error) {
-    console.warn(
-      "前回データを保存できませんでした",
-      error
-    );
+    console.warn("前回データを保存できませんでした", error);
   }
 }
 
 function loadLastSuccess() {
   try {
-    const stored =
-      localStorage.getItem(
-        CACHE_KEY
-      );
+    const stored = localStorage.getItem(CACHE_KEY);
 
     if (!stored) {
       return null;
     }
 
-    const parsed =
-      JSON.parse(stored);
+    const parsed = JSON.parse(stored);
 
     return parsed?.prepared || null;
   } catch (error) {
-    console.warn(
-      "前回データを読み込めませんでした",
-      error
-    );
-
+    console.warn("前回データを読み込めませんでした", error);
     return null;
   }
 }
@@ -1245,88 +764,45 @@ function loadLastSuccess() {
 ================================ */
 
 async function loadWeather() {
-  const updateTimeElement =
-    document.getElementById(
-      "updateTime"
-    );
+  const updateTimeElement = document.getElementById("updateTime");
 
-  updateTimeElement.textContent =
-    "更新中...";
+  updateTimeElement.textContent = "更新中...";
 
   try {
-    /*
-      HTMLで取得できていた方法を維持。
-      毎回時刻を付けてキャッシュを回避する。
-    */
-    const requestUrl =
-      `${FORECAST_URL}` +
-      `?t=${Date.now()}`;
+    /* 毎回時刻を付けてキャッシュを回避する */
+    const requestUrl = `${FORECAST_URL}?t=${Date.now()}`;
 
-    const response =
-      await fetch(
-        requestUrl,
-        {
-          cache: "no-store"
-        }
-      );
+    const response = await fetch(requestUrl, { cache: "no-store" });
 
     if (!response.ok) {
-      throw new Error(
-        `HTTP ${response.status}`
-      );
+      throw new Error(`HTTP ${response.status}`);
     }
 
-    const data =
-      await response.json();
+    const data = await response.json();
+    const prepared = createDailyData(data);
 
-    const prepared =
-      createDailyData(data);
-
-    renderWeather(
-      prepared,
-      false
-    );
-
-    saveLastSuccess(
-      prepared
-    );
+    renderWeather(prepared, false);
+    saveLastSuccess(prepared);
 
   } catch (error) {
-    console.error(
-      "気象庁データ取得エラー",
-      error
-    );
+    console.error("気象庁データ取得エラー", error);
 
-    /*
-      一時的な通信失敗の場合、
-      最後に正常取得したデータを表示する。
-    */
-    const cached =
-      loadLastSuccess();
+    /* 一時的な通信失敗の場合、最後に正常取得したデータを表示する */
+    const cached = loadLastSuccess();
 
     if (cached) {
-      renderWeather(
-        cached,
-        true
-      );
-
+      renderWeather(cached, true);
       return;
     }
 
-    updateTimeElement.textContent =
-      "更新失敗";
+    updateTimeElement.textContent = "更新失敗";
 
-    const publishTimeElement =
-      document.getElementById(
-        "publishTime"
-      );
+    const publishTimeElement = document.getElementById("publishTime");
 
     publishTimeElement.textContent =
       "気象庁データを取得できません。通信状態を確認してください。";
 
-    publishTimeElement.classList.add(
-      "error"
-    );
+    publishTimeElement.classList.add("error");
   }
 }
 
@@ -1334,10 +810,7 @@ async function loadWeather() {
 loadWeather();
 
 /* 5分ごとに再取得 */
-setInterval(
-  loadWeather,
-  5 * 60 * 1000
-);
+setInterval(loadWeather, 5 * 60 * 1000);
 </script>
 
 </body>
