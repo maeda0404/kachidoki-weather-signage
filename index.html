@@ -7,214 +7,214 @@
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
 }
 
 html,
 body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #f4f7fb;
-  color: #111;
-  font-family: "Yu Gothic", "Meiryo", sans-serif;
+ width: 100%;
+ height: 100%;
+ overflow: hidden;
+ background: #f4f7fb;
+ color: #111;
+ font-family: "Yu Gothic", "Meiryo", sans-serif;
 }
 
 /* 表示領域 */
 #screen {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background: #f4f7fb;
+ position: fixed;
+ inset: 0;
+ overflow: hidden;
+ background: #f4f7fb;
 }
 
 /* 1920×1080を基準に、JavaScriptで画面全体を同比率で伸縮する */
 #page {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1920px;
-  height: 1080px;
-  overflow: hidden;
-  background: #f4f7fb;
-  transform-origin: top left;
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 1920px;
+ height: 1080px;
+ overflow: hidden;
+ background: #f4f7fb;
+ transform-origin: top left;
 }
 
 /* ヘッダー */
 .header {
-  width: 100%;
-  height: 100px;
-  padding: 0 40px;
-  background: #075faa;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+ width: 100%;
+ height: 100px;
+ padding: 0 40px;
+ background: #075faa;
+ color: #fff;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
 }
 
 .title {
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
+ font-size: 34px;
+ font-weight: 700;
+ line-height: 1.2;
+ white-space: nowrap;
 }
 
 .update {
-  font-size: 24px;
-  line-height: 1.2;
-  white-space: nowrap;
+ font-size: 24px;
+ line-height: 1.2;
+ white-space: nowrap;
 }
 
 /* 気象庁発表時刻 */
 .publish {
-  width: 100%;
-  height: 55px;
-  padding: 0 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
+ width: 100%;
+ height: 55px;
+ padding: 0 15px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 24px;
+ font-weight: 700;
+ line-height: 1.2;
+ text-align: center;
 }
 
 /* カード全体 */
 .cards {
-  width: 100%;
-  height: 740px;
-  padding: 0 22px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  align-items: stretch;
+ width: 100%;
+ height: 740px;
+ padding: 0 22px;
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 18px;
+ align-items: stretch;
 }
 
 /* カード */
 .card {
-  width: 100%;
-  min-width: 0;
-  height: 740px;
-  overflow: hidden;
-  background: #fff;
-  border-radius: 32px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+ width: 100%;
+ min-width: 0;
+ height: 740px;
+ overflow: hidden;
+ background: #fff;
+ border-radius: 32px;
+ display: flex;
+ flex-direction: column;
+ box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 /* 今日・明日・明後日 */
 .day {
-  width: 100%;
-  height: 155px;
-  flex: 0 0 155px;
-  background: #075faa;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 58px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
+ width: 100%;
+ height: 155px;
+ flex: 0 0 155px;
+ background: #075faa;
+ color: #fff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 58px;
+ font-weight: 700;
+ line-height: 1.2;
+ text-align: center;
 }
 
-/* アイコン領域（高さは従来のまま） */
+/* アイコン領域 */
 .icon {
-  width: 100%;
-  height: 265px;
-  flex: 0 0 265px;
-  overflow: hidden;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+ width: 100%;
+ height: 265px;
+ flex: 0 0 265px;
+ overflow: hidden;
+ background: #fff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
 }
 
 /* 登録済みPNGアイコン */
 .weather-icon {
-  height: 235px;
-  width: auto;
-  max-width: 90%;
-  object-fit: contain;
-  display: block;
+ height: 235px;
+ width: auto;
+ max-width: 90%;
+ object-fit: contain;
+ display: block;
 }
 
 /* 天気説明 */
 .weather {
-  width: 100%;
-  height: 80px;
-  flex: 0 0 80px;
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
-  white-space: nowrap;
+ width: 100%;
+ height: 80px;
+ flex: 0 0 80px;
+ padding: 10px 20px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ font-size: 28px;
+ font-weight: 700;
+ line-height: 1.3;
+ text-align: center;
+ white-space: nowrap;
 }
 
 /* 気温 */
 .temp {
-  width: 100%;
-  height: 130px;
-  flex: 0 0 130px;
-  padding: 5px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #d62828;
-  font-size: 72px;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  white-space: nowrap;
+ width: 100%;
+ height: 130px;
+ flex: 0 0 130px;
+ padding: 5px 10px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #d62828;
+ font-size: 72px;
+ font-weight: 900;
+ line-height: 1;
+ text-align: center;
+ white-space: nowrap;
 }
 
 /* 降水確率 */
 .rain {
-  width: 100%;
-  height: 110px;
-  flex: 0 0 110px;
-  padding: 5px 10px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #0675d1;
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-  white-space: nowrap;
+ width: 100%;
+ height: 110px;
+ flex: 0 0 110px;
+ padding: 5px 10px 20px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #0675d1;
+ font-size: 36px;
+ font-weight: 700;
+ line-height: 1.2;
+ text-align: center;
+ white-space: nowrap;
 }
 
 /* フッター */
 .footer {
-  width: 100%;
-  height: 85px;
-  padding: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #666;
-  font-size: 20px;
-  line-height: 1.5;
-  text-align: center;
+ width: 100%;
+ height: 85px;
+ padding: 15px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #666;
+ font-size: 20px;
+ line-height: 1.5;
+ text-align: center;
 }
 
 .error {
-  color: #b00020;
-  font-weight: 700;
+ color: #b00020;
+ font-weight: 700;
 }
 
 .cached {
-  color: #b26a00;
-  font-weight: 700;
+ color: #b26a00;
+ font-weight: 700;
 }
 </style>
 </head>
@@ -222,68 +222,68 @@ body {
 <body>
 
 <div id="screen">
-  <div id="page">
+ <div id="page">
 
-    <div class="header">
-      <div class="title">中央区（勝どき）天気予報</div>
-      <div class="update" id="updateTime">更新中...</div>
+  <div class="header">
+   <div class="title">中央区（勝どき）天気予報</div>
+   <div class="update" id="updateTime">更新中...</div>
+  </div>
+
+  <div class="publish" id="publishTime">発表時刻取得中...</div>
+
+  <div class="cards">
+
+   <div class="card">
+    <div class="day">今日</div>
+    <div class="icon">
+     <img class="weather-icon" id="icon0" src="icons/sunny.png" alt="今日の天気">
     </div>
+    <div class="weather" id="weather0">取得中...</div>
+    <div class="temp" id="temp0">--℃ / --℃</div>
+    <div class="rain" id="rain0">降水確率 --%</div>
+   </div>
 
-    <div class="publish" id="publishTime">発表時刻取得中...</div>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="day">今日</div>
-        <div class="icon">
-          <img class="weather-icon" id="icon0" src="icons/sunny.png" alt="今日の天気">
-        </div>
-        <div class="weather" id="weather0">取得中...</div>
-        <div class="temp" id="temp0">--℃ / --℃</div>
-        <div class="rain" id="rain0">降水確率 --%</div>
-      </div>
-
-      <div class="card">
-        <div class="day">明日</div>
-        <div class="icon">
-          <img class="weather-icon" id="icon1" src="icons/cloudy.png" alt="明日の天気">
-        </div>
-        <div class="weather" id="weather1">取得中...</div>
-        <div class="temp" id="temp1">--℃ / --℃</div>
-        <div class="rain" id="rain1">降水確率 --%</div>
-      </div>
-
-      <div class="card">
-        <div class="day">明後日</div>
-        <div class="icon">
-          <img class="weather-icon" id="icon2" src="icons/cloudy.png" alt="明後日の天気">
-        </div>
-        <div class="weather" id="weather2">取得中...</div>
-        <div class="temp" id="temp2">--℃ / --℃</div>
-        <div class="rain" id="rain2">降水確率 --%</div>
-      </div>
-
+   <div class="card">
+    <div class="day">明日</div>
+    <div class="icon">
+     <img class="weather-icon" id="icon1" src="icons/cloudy.png" alt="明日の天気">
     </div>
+    <div class="weather" id="weather1">取得中...</div>
+    <div class="temp" id="temp1">--℃ / --℃</div>
+    <div class="rain" id="rain1">降水確率 --%</div>
+   </div>
 
-    <div class="footer">
-      データ提供：気象庁 中央区（東京地方）の予報
+   <div class="card">
+    <div class="day">明後日</div>
+    <div class="icon">
+     <img class="weather-icon" id="icon2" src="icons/cloudy.png" alt="明後日の天気">
     </div>
+    <div class="weather" id="weather2">取得中...</div>
+    <div class="temp" id="temp2">--℃ / --℃</div>
+    <div class="rain" id="rain2">降水確率 --%</div>
+   </div>
 
   </div>
+
+  <div class="footer">
+   データ提供：気象庁 中央区（東京地方）の予報
+  </div>
+
+ </div>
 </div>
 
 <script>
 "use strict";
 
 /* ================================
-   基本設定
+ 基本設定
 ================================ */
 
 const BASE_WIDTH = 1920;
 const BASE_HEIGHT = 1080;
 
 const FORECAST_URL =
-  "https://www.jma.go.jp/bosai/forecast/data/forecast/130000.json";
+ "https://www.jma.go.jp/bosai/forecast/data/forecast/130000.json";
 
 const WEATHER_AREA_CODE = "130010";
 const TEMP_AREA_CODE = "44132";
@@ -298,29 +298,29 @@ const HEAVY_SUNNY_TEMP = 30;
 const EXTREME_SUNNY_TEMP = 35;
 
 /* ================================
-   画面全体の同比率伸縮
+ 画面全体の同比率伸縮
 ================================ */
 
 function fitPageToScreen() {
-  const page = document.getElementById("page");
+ const page = document.getElementById("page");
 
-  if (!page) {
-    return;
-  }
+ if (!page) {
+  return;
+ }
 
-  const screenWidth = window.innerWidth;
-  const screenHeight = window.innerHeight;
+ const screenWidth = window.innerWidth;
+ const screenHeight = window.innerHeight;
 
-  const scale = Math.min(
-    screenWidth / BASE_WIDTH,
-    screenHeight / BASE_HEIGHT
-  );
+ const scale = Math.min(
+  screenWidth / BASE_WIDTH,
+  screenHeight / BASE_HEIGHT
+ );
 
-  const left = (screenWidth - BASE_WIDTH * scale) / 2;
-  const top = (screenHeight - BASE_HEIGHT * scale) / 2;
+ const left = (screenWidth - BASE_WIDTH * scale) / 2;
+ const top = (screenHeight - BASE_HEIGHT * scale) / 2;
 
-  page.style.transform =
-    `translate(${left}px, ${top}px) scale(${scale})`;
+ page.style.transform =
+  `translate(${left}px, ${top}px) scale(${scale})`;
 }
 
 window.addEventListener("resize", fitPageToScreen);
@@ -329,481 +329,994 @@ window.addEventListener("orientationchange", fitPageToScreen);
 fitPageToScreen();
 
 /* ================================
-   日付処理
+ 日付処理
 ================================ */
 
 function dateKey(value) {
-  const date = new Date(value);
+ const date = new Date(value);
 
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+ const parts = new Intl.DateTimeFormat(
+  "en-US",
+  {
+   timeZone: "Asia/Tokyo",
+   year: "numeric",
+   month: "2-digit",
+   day: "2-digit"
+  }
+ ).formatToParts(date);
 
-  return `${year}-${month}-${day}`;
+ const get = type =>
+  parts.find(part => part.type === type)?.value || "";
+
+ return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
 function addDaysKey(days) {
-  const date = new Date();
+ const now = new Date();
 
-  date.setHours(12, 0, 0, 0);
-  date.setDate(date.getDate() + days);
+ const today = dateKey(now);
+ const date = new Date(`${today}T12:00:00+09:00`);
 
-  return dateKey(date);
+ date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+
+ return dateKey(date);
 }
 
 function formatJst(value) {
-  return new Intl.DateTimeFormat(
-    "ja-JP",
-    {
-      timeZone: "Asia/Tokyo",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit"
-    }
-  ).format(new Date(value));
+ return new Intl.DateTimeFormat(
+  "ja-JP",
+  {
+   timeZone: "Asia/Tokyo",
+   year: "numeric",
+   month: "2-digit",
+   day: "2-digit",
+   hour: "2-digit",
+   minute: "2-digit"
+  }
+ ).format(new Date(value));
+}
+
+function jstHour(value) {
+ const parts = new Intl.DateTimeFormat(
+  "en-US",
+  {
+   timeZone: "Asia/Tokyo",
+   hour: "2-digit",
+   hourCycle: "h23"
+  }
+ ).formatToParts(new Date(value));
+
+ return Number(
+  parts.find(part => part.type === "hour")?.value
+ );
 }
 
 /* ================================
-   データ補助処理
+ データ補助処理
 ================================ */
 
 function findArea(series, areaCode) {
-  return series?.areas?.find(
-    area => area.area?.code === areaCode
-  );
+ return series?.areas?.find(
+  area => area.area?.code === areaCode
+ );
 }
 
 function put(map, key, values) {
-  map[key] = Object.assign(map[key] || {}, values);
+ map[key] = Object.assign(map[key] || {}, values);
+}
+
+/* 空文字を0として扱わない */
+function validNumber(value) {
+ if (
+  value === "" ||
+  value === null ||
+  value === undefined
+ ) {
+  return undefined;
+ }
+
+ const number = Number(value);
+
+ return Number.isFinite(number) ? number : undefined;
 }
 
 /* ================================
-   天気コードから表示文字を作る
+ 天気コードから表示文字を作る
 ================================ */
 
 function weatherTextFromCode(code = "") {
-  const codeText = {
-    "100": "晴れ",
-    "101": "晴れ 時々 くもり",
-    "102": "晴れ 一時 雨",
-    "103": "晴れ 時々 雨",
-    "110": "晴れ のち 時々 くもり",
-    "111": "晴れ のち くもり",
-    "112": "晴れ のち 一時 雨",
-    "113": "晴れ のち 時々 雨",
-    "114": "晴れ のち 雨",
-    "127": "晴れ 夕方から 雨",
-    "128": "晴れ 夜は 雨",
-    "140": "晴れ 時々 雨・雷",
+ const codeText = {
+  "100": "晴れ",
+  "101": "晴れ 時々 くもり",
+  "102": "晴れ 一時 雨",
+  "103": "晴れ 時々 雨",
+  "104": "晴れ 一時 雪",
+  "105": "晴れ 時々 雪",
+  "110": "晴れ のち 時々 くもり",
+  "111": "晴れ のち くもり",
+  "112": "晴れ のち 一時 雨",
+  "113": "晴れ のち 時々 雨",
+  "114": "晴れ のち 雨",
+  "115": "晴れ のち 一時 雪",
+  "116": "晴れ のち 時々 雪",
+  "117": "晴れ のち 雪",
+  "126": "晴れ 昼頃から 雨",
+  "127": "晴れ 夕方から 雨",
+  "128": "晴れ 夜は 雨",
+  "129": "晴れ 夜半から 雨",
+  "140": "晴れ 時々 雨・雷",
 
-    "200": "くもり",
-    "201": "くもり 時々 晴れ",
-    "202": "くもり 一時 雨",
-    "203": "くもり 時々 雨",
-    "210": "くもり のち 時々 晴れ",
-    "211": "くもり のち 晴れ",
-    "212": "くもり のち 一時 雨",
-    "213": "くもり のち 時々 雨",
-    "214": "くもり のち 雨",
-    "224": "くもり 昼頃から 雨",
-    "225": "くもり 夕方から 雨",
-    "226": "くもり 夜は 雨",
-    "240": "くもり 時々 雨・雷",
+  "200": "くもり",
+  "201": "くもり 時々 晴れ",
+  "202": "くもり 一時 雨",
+  "203": "くもり 時々 雨",
+  "204": "くもり 一時 雪",
+  "205": "くもり 時々 雪",
+  "210": "くもり のち 時々 晴れ",
+  "211": "くもり のち 晴れ",
+  "212": "くもり のち 一時 雨",
+  "213": "くもり のち 時々 雨",
+  "214": "くもり のち 雨",
+  "215": "くもり のち 一時 雪",
+  "216": "くもり のち 時々 雪",
+  "217": "くもり のち 雪",
+  "224": "くもり 昼頃から 雨",
+  "225": "くもり 夕方から 雨",
+  "226": "くもり 夜は 雨",
+  "227": "くもり 夜半から 雨",
+  "228": "くもり 昼頃から 雪",
+  "229": "くもり 夕方から 雪",
+  "230": "くもり 夜は 雪",
+  "240": "くもり 時々 雨・雷",
 
-    "300": "雨",
-    "301": "雨 時々 晴れ",
-    "302": "雨 時々 やむ",
-    "311": "雨 のち 晴れ",
-    "313": "雨 のち くもり",
+  "300": "雨",
+  "301": "雨 時々 晴れ",
+  "302": "雨 時々 やむ",
+  "303": "雨 時々 雪",
+  "306": "大雨",
+  "311": "雨 のち 晴れ",
+  "313": "雨 のち くもり",
+  "314": "雨 のち 時々 雪",
+  "315": "雨 のち 雪",
 
-    "400": "雪",
-    "401": "雪 時々 晴れ",
-    "402": "雪 時々 やむ",
-    "411": "雪 のち 晴れ",
-    "413": "雪 のち くもり"
-  };
+  "400": "雪",
+  "401": "雪 時々 晴れ",
+  "402": "雪 時々 やむ",
+  "403": "雪 時々 雨",
+  "405": "大雪",
+  "411": "雪 のち 晴れ",
+  "413": "雪 のち くもり",
+  "414": "雪 のち 雨"
+ };
 
-  return codeText[String(code)] || "";
+ return codeText[String(code)] || "";
 }
 
 /* ================================
-   アイコン選択（登録済みPNG）
-   icons/ フォルダのファイル名と対応
+ 天気コードとアイコンの対応表
+
+ 「のち」は専用アイコン
+ 「時々」「一時」は複合アイコン
+================================ */
+
+/* のち：12種類 */
+const TO_ICON_MAP = {
+ "sunny-cloudy": "sunny-to-cloudy.png",
+ "sunny-rain": "sunny-to-rain.png",
+ "sunny-snow": "sunny-to-snow.png",
+
+ "cloudy-sunny": "cloudy-to-sunny.png",
+ "cloudy-rain": "cloudy-to-rain.png",
+ "cloudy-snow": "cloudy-to-snow.png",
+
+ "rain-sunny": "rain-to-sunny.png",
+ "rain-cloudy": "rain-to-cloudy.png",
+ "rain-snow": "rain-to-snow.png",
+
+ "snow-sunny": "snow-to-sunny.png",
+ "snow-cloudy": "snow-to-cloudy.png",
+ "snow-rain": "snow-to-rain.png"
+};
+
+/* 時々・一時：既存アイコンを共用 */
+const MIXED_ICON_MAP = {
+ "sunny-cloudy": "partly-cloudy.png",
+ "sunny-rain": "sunny-rain.png",
+ "sunny-snow": "cloudy-snow.png",
+
+ "cloudy-sunny": "partly-cloudy.png",
+ "cloudy-rain": "cloudy-rain.png",
+ "cloudy-snow": "cloudy-snow.png",
+
+ "rain-sunny": "sunny-rain.png",
+ "rain-cloudy": "cloudy-rain.png",
+ "rain-snow": "rain-snow.png",
+
+ "snow-sunny": "cloudy-snow.png",
+ "snow-cloudy": "cloudy-snow.png",
+ "snow-rain": "rain-snow.png"
+};
+
+/*
+ 気象庁コードを優先して判定する。
+
+ 先頭の天気と変化後の天気を
+ 明示的に登録することで、
+ 「のち」と「時々」を混同しない。
+*/
+
+const WEATHER_CODE_ICONS = {};
+
+/* コード登録補助 */
+function registerCodes(codes, icon) {
+ codes.forEach(code => {
+  WEATHER_CODE_ICONS[String(code)] = icon;
+ });
+}
+
+/* 晴れ */
+registerCodes(
+ ["100"],
+ "sunny.png"
+);
+
+/* 晴れ時々くもり */
+registerCodes(
+ ["101", "132"],
+ "partly-cloudy.png"
+);
+
+/* 晴れ時々雨・一時雨 */
+registerCodes(
+ ["102", "103", "120", "121", "122"],
+ "sunny-rain.png"
+);
+
+/* 晴れ時々雪・一時雪 */
+registerCodes(
+ ["104", "105"],
+ "cloudy-snow.png"
+);
+
+/* 晴れのちくもり */
+registerCodes(
+ ["110", "111"],
+ "sunny-to-cloudy.png"
+);
+
+/* 晴れのち雨 */
+registerCodes(
+ [
+  "112", "113", "114",
+  "126", "127", "128", "129"
+ ],
+ "sunny-to-rain.png"
+);
+
+/* 晴れのち雪 */
+registerCodes(
+ ["115", "116", "117"],
+ "sunny-to-snow.png"
+);
+
+/* くもり */
+registerCodes(
+ ["200"],
+ "cloudy.png"
+);
+
+/* くもり時々晴れ */
+registerCodes(
+ ["201", "223"],
+ "partly-cloudy.png"
+);
+
+/* くもり時々雨・一時雨 */
+registerCodes(
+ ["202", "203", "220", "221", "222"],
+ "cloudy-rain.png"
+);
+
+/* くもり時々雪・一時雪 */
+registerCodes(
+ ["204", "205"],
+ "cloudy-snow.png"
+);
+
+/* くもりのち晴れ */
+registerCodes(
+ ["210", "211"],
+ "cloudy-to-sunny.png"
+);
+
+/* くもりのち雨 */
+registerCodes(
+ [
+  "212", "213", "214",
+  "224", "225", "226", "227"
+ ],
+ "cloudy-to-rain.png"
+);
+
+/* くもりのち雪 */
+registerCodes(
+ [
+  "215", "216", "217",
+  "228", "229", "230"
+ ],
+ "cloudy-to-snow.png"
+);
+
+/* 雨 */
+registerCodes(
+ ["300", "302"],
+ "rain.png"
+);
+
+/* 雨時々晴れ */
+registerCodes(
+ ["301"],
+ "sunny-rain.png"
+);
+
+/* 雨時々雪 */
+registerCodes(
+ ["303", "309"],
+ "rain-snow.png"
+);
+
+/* 雨のち晴れ */
+registerCodes(
+ ["311", "320", "323", "324", "325"],
+ "rain-to-sunny.png"
+);
+
+/* 雨のちくもり */
+registerCodes(
+ ["313", "321"],
+ "rain-to-cloudy.png"
+);
+
+/* 雨のち雪 */
+registerCodes(
+ ["314", "315", "326", "327"],
+ "rain-to-snow.png"
+);
+
+/* 雪 */
+registerCodes(
+ ["400", "402"],
+ "snow.png"
+);
+
+/* 雪時々晴れ */
+registerCodes(
+ ["401"],
+ "cloudy-snow.png"
+);
+
+/* 雪時々雨 */
+registerCodes(
+ ["403", "409"],
+ "rain-snow.png"
+);
+
+/* 雪のち晴れ */
+registerCodes(
+ ["411", "420"],
+ "snow-to-sunny.png"
+);
+
+/* 雪のちくもり */
+registerCodes(
+ ["413", "421"],
+ "snow-to-cloudy.png"
+);
+
+/* 雪のち雨 */
+registerCodes(
+ ["414", "422", "423", "424"],
+ "snow-to-rain.png"
+);
+
+/* 雷 */
+registerCodes(
+ ["140", "240", "250", "350", "450"],
+ "storm.png"
+);
+
+/* 大雨 */
+registerCodes(
+ ["306", "307", "308"],
+ "heavy-rain.png"
+);
+
+/* 大雪 */
+registerCodes(
+ ["405", "406", "407"],
+ "heavy-snow.png"
+);
+
+/* みぞれ */
+registerCodes(
+ ["430"],
+ "sleet.png"
+);
+
+/* 雨または雪 */
+registerCodes(
+ ["304", "340"],
+ "rain-snow.png"
+);
+
+/* ================================
+ 天気文の解析
+================================ */
+
+function weatherType(word) {
+ const text = String(word);
+
+ if (text.includes("みぞれ")) {
+  return "sleet";
+ }
+
+ if (text.includes("雪")) {
+  return "snow";
+ }
+
+ if (text.includes("雨")) {
+  return "rain";
+ }
+
+ if (text.includes("くもり") || text.includes("曇")) {
+  return "cloudy";
+ }
+
+ if (text.includes("晴")) {
+  return "sunny";
+ }
+
+ return "";
+}
+
+/*
+ 天気文を主要な天気の並びに変換する。
+ 例：
+ 晴れ のち 雨 → sunny, rain
+ くもり 時々 雨 → cloudy, rain
+*/
+
+function extractWeatherTypes(text) {
+ const matches = String(text).match(
+  /みぞれ|大雪|大雨|雪|雨|くもり|曇り|曇|晴れ|晴/g
+ ) || [];
+
+ const result = [];
+
+ matches.forEach(word => {
+  const type = weatherType(word);
+
+  if (type && result[result.length - 1] !== type) {
+   result.push(type);
+  }
+ });
+
+ return result;
+}
+
+/* ================================
+ アイコン選択
 ================================ */
 
 function iconFromWeather(code = "", weather = "", maxTemp) {
-  const text = String(weather);
+ const text = String(weather);
+ const codeString = String(code);
 
-  const has = (...words) =>
-    words.some(word => text.includes(word));
+ const thunder = text.includes("雷");
+ const sleet = text.includes("みぞれ");
 
-  let sunny = has("晴");
-  let cloudy = has("くもり", "曇");
-  let rain = has("雨");
-  let snow = has("雪");
-  const sleet = has("みぞれ");
-  const thunder = has("雷");
-  const heavy = has("大雨", "大雪", "強く", "暴風", "猛烈");
+ const heavy =
+  text.includes("大雨") ||
+  text.includes("大雪") ||
+  text.includes("強く") ||
+  text.includes("暴風") ||
+  text.includes("猛烈");
 
-  /* 予報文から判定できない場合は、天気コードの百の位で判定 */
-  if (!sunny && !cloudy && !rain && !snow && !sleet && !thunder) {
-    const number = Number(code);
+ /* 雷・荒天 */
+ if (thunder) {
+  return "storm.png";
+ }
 
-    if (number >= 400) {
-      snow = true;
-    } else if (number >= 300) {
-      rain = true;
-    } else if (number >= 200) {
-      cloudy = true;
-    } else {
-      sunny = true;
-    }
-  }
+ /* みぞれ */
+ if (sleet) {
+  return "sleet.png";
+ }
 
-  /* 雷・荒天 */
-  if (thunder) {
-    return "storm.png";
-  }
+ /* 登録済み天気コードを優先 */
+ const registeredIcon = WEATHER_CODE_ICONS[codeString];
 
-  /* みぞれ・雨と雪 */
-  if (sleet) {
-    return "sleet.png";
-  }
+ if (registeredIcon) {
 
-  if (rain && snow) {
-    return "rain-snow.png";
-  }
-
-  /* 雪 */
-  if (snow) {
-    if (heavy) {
-      return "heavy-snow.png";
-    }
-
-    return cloudy ? "cloudy-snow.png" : "snow.png";
-  }
-
-  /* 雨 */
-  if (rain) {
-    if (heavy) {
-      return "heavy-rain.png";
-    }
-
-    return cloudy ? "cloudy-rain.png" : "rain.png";
-  }
-
-  /* 晴れ＋くもり */
-  if (sunny && cloudy) {
-    return "partly-cloudy.png";
-  }
-
-  /* くもり */
-  if (cloudy) {
-    return "cloudy.png";
-  }
-
-  /* 晴れ（気温で出し分け） */
-  if (Number.isFinite(maxTemp)) {
+  /*
+   単独の晴れの場合のみ、
+   最高気温に応じたアイコンへ変更する。
+  */
+  if (registeredIcon === "sunny.png") {
+   if (Number.isFinite(maxTemp)) {
     if (maxTemp >= EXTREME_SUNNY_TEMP) {
-      return "extreme-sunny.png";
+     return "extreme-sunny.png";
     }
 
     if (maxTemp >= HEAVY_SUNNY_TEMP) {
-      return "heavy-sunny.png";
+     return "heavy-sunny.png";
     }
+   }
   }
 
-  return "sunny.png";
+  return registeredIcon;
+ }
+
+ /* 未登録コードは天気文から判定 */
+ const types = extractWeatherTypes(text);
+
+ const sunny = types.includes("sunny");
+ const cloudy = types.includes("cloudy");
+ const rain = types.includes("rain");
+ const snow = types.includes("snow");
+
+ /* 大雨・大雪 */
+ if (heavy) {
+  if (snow) {
+   return "heavy-snow.png";
+  }
+
+  if (rain) {
+   return "heavy-rain.png";
+  }
+ }
+
+ /* 雨と雪が混在 */
+ if (rain && snow && !text.includes("のち") && !text.includes("後")) {
+  return "rain-snow.png";
+ }
+
+ /*
+  「のち」「後」「から」を含む場合
+  天気の変化を表すアイコンを優先する。
+ */
+ const isLater =
+  text.includes("のち") ||
+  text.includes("後") ||
+  text.includes("から") ||
+  text.includes("夜は") ||
+  text.includes("午後は");
+
+ if (isLater && types.length >= 2) {
+  const key = `${types[0]}-${types[1]}`;
+
+  if (TO_ICON_MAP[key]) {
+   return TO_ICON_MAP[key];
+  }
+ }
+
+ /*
+  「時々」「一時」は同じアイコン。
+  「のち」が含まれる場合でも、
+  主要な天気の変化が判定できなければ
+  既存の複合アイコンを使う。
+ */
+ if (types.length >= 2) {
+  const key = `${types[0]}-${types[1]}`;
+
+  if (MIXED_ICON_MAP[key]) {
+   return MIXED_ICON_MAP[key];
+  }
+ }
+
+ /* 雪 */
+ if (snow) {
+  return "snow.png";
+ }
+
+ /* 雨 */
+ if (rain) {
+  return "rain.png";
+ }
+
+ /* 晴れ＋くもり */
+ if (sunny && cloudy) {
+  return "partly-cloudy.png";
+ }
+
+ /* くもり */
+ if (cloudy) {
+  return "cloudy.png";
+ }
+
+ /* コードから主要天気を判定 */
+ if (!sunny) {
+  const number = Number(code);
+
+  if (number >= 400 && number < 500) {
+   return "snow.png";
+  }
+
+  if (number >= 300 && number < 400) {
+   return "rain.png";
+  }
+
+  if (number >= 200 && number < 300) {
+   return "cloudy.png";
+  }
+ }
+
+ /* 晴れ */
+ if (Number.isFinite(maxTemp)) {
+  if (maxTemp >= EXTREME_SUNNY_TEMP) {
+   return "extreme-sunny.png";
+  }
+
+  if (maxTemp >= HEAVY_SUNNY_TEMP) {
+   return "heavy-sunny.png";
+  }
+ }
+
+ return "sunny.png";
 }
 
 /* ================================
-   天気文を表示用に整理
+ 天気文を表示用に整理
 ================================ */
 
 function normalizeWeatherText(text = "", code = "") {
-  /* 登録済みコードはコード対応文を使う */
-  const codedText = weatherTextFromCode(code);
+ const codedText = weatherTextFromCode(code);
 
-  if (codedText) {
-    return codedText;
-  }
+ if (codedText) {
+  return codedText;
+ }
 
-  const normalized =
-    String(text)
-      .replaceAll("　", " ")
-      .replace(/\s+/g, " ")
-      .trim();
+ const normalized =
+  String(text)
+   .replaceAll("　", " ")
+   .replace(/\s+/g, " ")
+   .trim();
 
-  if (!normalized) {
-    return "予報なし";
-  }
+ if (!normalized) {
+  return "予報なし";
+ }
 
-  /* コード表にない場合は、気象庁の予報文そのものを使用する */
-  return normalized;
+ return normalized;
 }
 
 /* ================================
-   気象庁データを日別へ整理
+ 気象庁データを日別へ整理
 ================================ */
 
 function createDailyData(data) {
-  if (!Array.isArray(data) || !data[0]) {
-    throw new Error("予報データの形式が不正です");
+ if (!Array.isArray(data) || !data[0]) {
+  throw new Error("予報データの形式が不正です");
+ }
+
+ const short = data[0];
+ const weekly = data[1];
+ const daily = {};
+
+ /* 今日・明日の天気 */
+ const weatherSeries = short.timeSeries?.[0];
+ const weatherArea = findArea(
+  weatherSeries,
+  WEATHER_AREA_CODE
+ );
+
+ weatherSeries?.timeDefines?.forEach((time, index) => {
+  put(daily, dateKey(time), {
+   weather: weatherArea?.weathers?.[index],
+   code: weatherArea?.weatherCodes?.[index]
+  });
+ });
+
+ /* 6時間ごとの降水確率 */
+ const popSeries = short.timeSeries?.[1];
+ const popArea = findArea(
+  popSeries,
+  WEATHER_AREA_CODE
+ );
+
+ popSeries?.timeDefines?.forEach((time, index) => {
+  const value = validNumber(popArea?.pops?.[index]);
+
+  if (!Number.isFinite(value)) {
+   return;
   }
 
-  const short = data[0];
-  const weekly = data[1];
-  const daily = {};
+  const key = dateKey(time);
+  const previous = daily[key]?.pop ?? 0;
 
-  /* 今日・明日の天気 */
-  const weatherSeries = short.timeSeries?.[0];
-  const weatherArea = findArea(weatherSeries, WEATHER_AREA_CODE);
-
-  weatherSeries?.timeDefines?.forEach((time, index) => {
-    put(daily, dateKey(time), {
-      weather: weatherArea?.weathers?.[index],
-      code: weatherArea?.weatherCodes?.[index]
-    });
+  put(daily, key, {
+   pop: Math.max(previous, value)
   });
+ });
 
-  /* 6時間ごとの降水確率 */
-  const popSeries = short.timeSeries?.[1];
-  const popArea = findArea(popSeries, WEATHER_AREA_CODE);
+ /* 今日・明日の最高／最低気温 */
+ const tempSeries = short.timeSeries?.[2];
+ const tempArea =
+  findArea(tempSeries, TEMP_AREA_CODE) ||
+  tempSeries?.areas?.[0];
 
-  popSeries?.timeDefines?.forEach((time, index) => {
-    const value = Number(popArea?.pops?.[index]);
+ tempSeries?.timeDefines?.forEach((time, index) => {
+  const value = validNumber(tempArea?.temps?.[index]);
 
-    if (!Number.isFinite(value)) {
-      return;
-    }
-
-    const key = dateKey(time);
-    const previous = daily[key]?.pop ?? 0;
-
-    put(daily, key, { pop: Math.max(previous, value) });
-  });
-
-  /* 今日・明日の最高／最低気温 */
-  const tempSeries = short.timeSeries?.[2];
-  const tempArea =
-    findArea(tempSeries, TEMP_AREA_CODE) || tempSeries?.areas?.[0];
-
-  tempSeries?.timeDefines?.forEach((time, index) => {
-    const value = Number(tempArea?.temps?.[index]);
-
-    if (!Number.isFinite(value)) {
-      return;
-    }
-
-    const date = new Date(time);
-    const key = dateKey(time);
-    const hour = date.getHours();
-
-    if (hour === 0) {
-      put(daily, key, { min: value });
-    }
-
-    if (hour === 9) {
-      put(daily, key, { max: value });
-    }
-  });
-
-  /* 11時・17時発表では、今日の最低気温を非表示にする */
-  const reportHour = new Date(short.reportDatetime).getHours();
-
-  if (reportHour >= 9) {
-    const todayKey = addDaysKey(0);
-
-    if (daily[todayKey]) {
-      delete daily[todayKey].min;
-    }
+  if (!Number.isFinite(value)) {
+   return;
   }
 
-  /* 週間予報から不足値を補完 */
-  if (weekly) {
-    const weeklyWeatherSeries = weekly.timeSeries?.[0];
-    const weeklyWeatherArea =
-      findArea(weeklyWeatherSeries, WEATHER_AREA_CODE) ||
-      weeklyWeatherSeries?.areas?.[0];
+  const key = dateKey(time);
+  const hour = jstHour(time);
 
-    weeklyWeatherSeries?.timeDefines?.forEach((time, index) => {
-      const key = dateKey(time);
-      const weeklyCode = weeklyWeatherArea?.weatherCodes?.[index];
-      const weeklyPop = Number(weeklyWeatherArea?.pops?.[index]);
-
-      put(daily, key, {
-        code: daily[key]?.code || weeklyCode,
-        pop: Number.isFinite(daily[key]?.pop)
-          ? daily[key].pop
-          : (Number.isFinite(weeklyPop) ? weeklyPop : undefined)
-      });
-    });
-
-    const weeklyTempSeries = weekly.timeSeries?.[1];
-    const weeklyTempArea =
-      findArea(weeklyTempSeries, TEMP_AREA_CODE) ||
-      weeklyTempSeries?.areas?.[0];
-
-    weeklyTempSeries?.timeDefines?.forEach((time, index) => {
-      const key = dateKey(time);
-      const min = Number(weeklyTempArea?.tempsMin?.[index]);
-      const max = Number(weeklyTempArea?.tempsMax?.[index]);
-
-      put(daily, key, {
-        min: Number.isFinite(daily[key]?.min)
-          ? daily[key].min
-          : (Number.isFinite(min) ? min : undefined),
-        max: Number.isFinite(daily[key]?.max)
-          ? daily[key].max
-          : (Number.isFinite(max) ? max : undefined)
-      });
-    });
+  if (hour === 0) {
+   put(daily, key, { min: value });
   }
 
-  return {
-    daily,
-    reportDatetime: short.reportDatetime
-  };
+  if (hour === 9) {
+   put(daily, key, { max: value });
+  }
+ });
+
+ /* 11時・17時発表では、今日の最低気温を非表示にする */
+ const reportHour = jstHour(short.reportDatetime);
+
+ if (reportHour >= 9) {
+  const todayKey = addDaysKey(0);
+
+  if (daily[todayKey]) {
+   delete daily[todayKey].min;
+  }
+ }
+
+ /* 週間予報から不足値を補完 */
+ if (weekly) {
+  const weeklyWeatherSeries = weekly.timeSeries?.[0];
+
+  const weeklyWeatherArea =
+   findArea(weeklyWeatherSeries, WEATHER_AREA_CODE) ||
+   weeklyWeatherSeries?.areas?.[0];
+
+  weeklyWeatherSeries?.timeDefines?.forEach((time, index) => {
+   const key = dateKey(time);
+
+   const weeklyCode =
+    weeklyWeatherArea?.weatherCodes?.[index];
+
+   const weeklyPop = validNumber(
+    weeklyWeatherArea?.pops?.[index]
+   );
+
+   put(daily, key, {
+    code: daily[key]?.code || weeklyCode,
+
+    pop: Number.isFinite(daily[key]?.pop)
+     ? daily[key].pop
+     : weeklyPop
+   });
+  });
+
+  const weeklyTempSeries = weekly.timeSeries?.[1];
+
+  const weeklyTempArea =
+   findArea(weeklyTempSeries, TEMP_AREA_CODE) ||
+   weeklyTempSeries?.areas?.[0];
+
+  weeklyTempSeries?.timeDefines?.forEach((time, index) => {
+   const key = dateKey(time);
+
+   const min = validNumber(
+    weeklyTempArea?.tempsMin?.[index]
+   );
+
+   const max = validNumber(
+    weeklyTempArea?.tempsMax?.[index]
+   );
+
+   put(daily, key, {
+    min: Number.isFinite(daily[key]?.min)
+     ? daily[key].min
+     : min,
+
+    max: Number.isFinite(daily[key]?.max)
+     ? daily[key].max
+     : max
+   });
+  });
+ }
+
+ return {
+  daily,
+  reportDatetime: short.reportDatetime
+ };
 }
 
 /* ================================
-   画面表示
+ 画面表示
 ================================ */
 
 function renderWeather(prepared, isCached = false) {
-  const { daily, reportDatetime } = prepared;
+ const { daily, reportDatetime } = prepared;
 
-  const updateTimeElement = document.getElementById("updateTime");
-  const publishTimeElement = document.getElementById("publishTime");
+ const updateTimeElement =
+  document.getElementById("updateTime");
 
-  updateTimeElement.textContent =
-    "画面更新：" + formatJst(new Date());
+ const publishTimeElement =
+  document.getElementById("publishTime");
 
-  publishTimeElement.classList.remove("error", "cached");
+ updateTimeElement.textContent =
+  "画面更新：" + formatJst(new Date());
 
-  if (isCached) {
-    publishTimeElement.textContent =
-      "前回取得データを表示中　気象庁発表：" + formatJst(reportDatetime);
+ publishTimeElement.classList.remove(
+  "error",
+  "cached"
+ );
 
-    publishTimeElement.classList.add("cached");
-  } else {
-    publishTimeElement.textContent =
-      "気象庁発表：" + formatJst(reportDatetime);
-  }
+ if (isCached) {
+  publishTimeElement.textContent =
+   "前回取得データを表示中　気象庁発表：" +
+   formatJst(reportDatetime);
 
-  for (let index = 0; index < 3; index += 1) {
-    const item = daily[addDaysKey(index)] || {};
+  publishTimeElement.classList.add("cached");
+ } else {
+  publishTimeElement.textContent =
+   "気象庁発表：" + formatJst(reportDatetime);
+ }
 
-    const weather = normalizeWeatherText(item.weather || "", item.code);
+ for (let index = 0; index < 3; index += 1) {
+  const item = daily[addDaysKey(index)] || {};
 
-    document.getElementById(`weather${index}`).textContent = weather;
+  const weather = normalizeWeatherText(
+   item.weather || "",
+   item.code
+  );
 
-    /* PNGアイコン */
-    const iconElement = document.getElementById(`icon${index}`);
-    const iconFile = iconFromWeather(item.code, weather, item.max);
+  document.getElementById(
+   `weather${index}`
+  ).textContent = weather;
 
-    iconElement.onerror = () => {
-      console.warn("アイコンを読み込めません", iconFile);
-    };
+  /* PNGアイコン */
+  const iconElement =
+   document.getElementById(`icon${index}`);
 
-    iconElement.src = ICON_DIR + iconFile;
-    iconElement.alt = weather;
+  const iconFile = iconFromWeather(
+   item.code,
+   weather,
+   item.max
+  );
 
-    const maxText = Number.isFinite(item.max) ? `${item.max}℃` : "--℃";
-    const minText = Number.isFinite(item.min) ? `${item.min}℃` : "--℃";
+  iconElement.onerror = () => {
+   console.warn(
+    "アイコンを読み込めません",
+    iconFile
+   );
+  };
 
-    document.getElementById(`temp${index}`).textContent =
-      `${maxText} / ${minText}`;
+  iconElement.src = ICON_DIR + iconFile;
+  iconElement.alt = weather;
 
-    const rainText = Number.isFinite(item.pop) ? item.pop : "--";
+  const maxText = Number.isFinite(item.max)
+   ? `${item.max}℃`
+   : "--℃";
 
-    document.getElementById(`rain${index}`).textContent =
-      `降水確率 ${rainText}%`;
-  }
+  const minText = Number.isFinite(item.min)
+   ? `${item.min}℃`
+   : "--℃";
+
+  document.getElementById(
+   `temp${index}`
+  ).textContent = `${maxText} / ${minText}`;
+
+  const rainText = Number.isFinite(item.pop)
+   ? item.pop
+   : "--";
+
+  document.getElementById(
+   `rain${index}`
+  ).textContent = `降水確率 ${rainText}%`;
+ }
 }
 
 /* ================================
-   キャッシュ保存
+ キャッシュ保存
 ================================ */
 
 function saveLastSuccess(prepared) {
-  try {
-    localStorage.setItem(
-      CACHE_KEY,
-      JSON.stringify({
-        savedAt: new Date().toISOString(),
-        prepared
-      })
-    );
-  } catch (error) {
-    console.warn("前回データを保存できませんでした", error);
-  }
+ try {
+  localStorage.setItem(
+   CACHE_KEY,
+   JSON.stringify({
+    savedAt: new Date().toISOString(),
+    prepared
+   })
+  );
+ } catch (error) {
+  console.warn(
+   "前回データを保存できませんでした",
+   error
+  );
+ }
 }
 
 function loadLastSuccess() {
-  try {
-    const stored = localStorage.getItem(CACHE_KEY);
+ try {
+  const stored = localStorage.getItem(CACHE_KEY);
 
-    if (!stored) {
-      return null;
-    }
-
-    const parsed = JSON.parse(stored);
-
-    return parsed?.prepared || null;
-  } catch (error) {
-    console.warn("前回データを読み込めませんでした", error);
-    return null;
+  if (!stored) {
+   return null;
   }
+
+  const parsed = JSON.parse(stored);
+
+  return parsed?.prepared || null;
+ } catch (error) {
+  console.warn(
+   "前回データを読み込めませんでした",
+   error
+  );
+
+  return null;
+ }
 }
 
 /* ================================
-   気象庁JSON取得
+ 気象庁JSON取得
 ================================ */
 
 async function loadWeather() {
-  const updateTimeElement = document.getElementById("updateTime");
+ const updateTimeElement =
+  document.getElementById("updateTime");
 
-  updateTimeElement.textContent = "更新中...";
+ updateTimeElement.textContent = "更新中...";
 
-  try {
-    /* 毎回時刻を付けてキャッシュを回避する */
-    const requestUrl = `${FORECAST_URL}?t=${Date.now()}`;
+ try {
+  /* 毎回時刻を付けてキャッシュを回避する */
+  const requestUrl =
+   `${FORECAST_URL}?t=${Date.now()}`;
 
-    const response = await fetch(requestUrl, { cache: "no-store" });
+  const response = await fetch(
+   requestUrl,
+   { cache: "no-store" }
+  );
 
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-    const prepared = createDailyData(data);
-
-    renderWeather(prepared, false);
-    saveLastSuccess(prepared);
-
-  } catch (error) {
-    console.error("気象庁データ取得エラー", error);
-
-    /* 一時的な通信失敗の場合、最後に正常取得したデータを表示する */
-    const cached = loadLastSuccess();
-
-    if (cached) {
-      renderWeather(cached, true);
-      return;
-    }
-
-    updateTimeElement.textContent = "更新失敗";
-
-    const publishTimeElement = document.getElementById("publishTime");
-
-    publishTimeElement.textContent =
-      "気象庁データを取得できません。通信状態を確認してください。";
-
-    publishTimeElement.classList.add("error");
+  if (!response.ok) {
+   throw new Error(`HTTP ${response.status}`);
   }
+
+  const data = await response.json();
+  const prepared = createDailyData(data);
+
+  renderWeather(prepared, false);
+  saveLastSuccess(prepared);
+
+ } catch (error) {
+  console.error(
+   "気象庁データ取得エラー",
+   error
+  );
+
+  /* 一時的な通信失敗の場合、最後に正常取得したデータを表示する */
+  const cached = loadLastSuccess();
+
+  if (cached) {
+   renderWeather(cached, true);
+   return;
+  }
+
+  updateTimeElement.textContent = "更新失敗";
+
+  const publishTimeElement =
+   document.getElementById("publishTime");
+
+  publishTimeElement.textContent =
+   "気象庁データを取得できません。通信状態を確認してください。";
+
+  publishTimeElement.classList.add("error");
+ }
 }
 
 /* 初回取得 */
@@ -811,6 +1324,7 @@ loadWeather();
 
 /* 5分ごとに再取得 */
 setInterval(loadWeather, 5 * 60 * 1000);
+
 </script>
 
 </body>
